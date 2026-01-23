@@ -1,0 +1,151 @@
+[project]
+name = "tgads-backend"
+version = "0.1.0"
+description = "Backend for tgAds banner generation"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi>=0.115.0",
+  "granian>=1.6.4",
+  "pydantic>=2.9.0",
+  "pydantic-settings>=2.4.0",
+  "orjson>=3.10.0",
+  "pillow>=10.4.0",
+  "sqlalchemy>=2.0.36",
+  "asyncpg>=0.29.0",
+  "boto3>=1.34.0",
+  "torch",
+  "diffusers @ git+https://github.com/huggingface/diffusers.git",
+  "transformers>=4.46.0",
+  "accelerate>=0.32.0",
+  "safetensors>=0.4.5",
+  "opencv-contrib-python>=4.9.0",
+  "numpy>=1.26.0",
+  "onnxruntime-gpu>=1.17.0",
+  "skia-python>=87.0",
+  "bitsandbytes>=0.49.1",
+  "torchvision>=0.24.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.13.3",
+    "pytest-cov",
+    "pytest>=8.3.0",
+    "ty",
+    "yappi",
+]
+
+[tool.ruff]
+lint.select = ["ALL"]
+
+lint.ignore = [
+    "TC001", "TC002", "TC003", # Type checking imports
+    "RUF002", "RUF003", "RUF001", "RUF010",  # Unicode and conversion
+    "TRY300", "TRY400",  # Exception handling
+    "BLE001",  # Blind except
+    "PTH118", "PTH112", "PTH107",  # Pathlib
+    "D100",  # Missing docstring in public module
+    "G004",  # Logging f-string
+    "ISC001", "COM812",  # Formatting
+    "INP001",  # Implicit namespace package
+    "PLC0415",  # Import not at top level (lazy imports)
+    "ANN401",  # Any type (used for callbacks)
+    "PLW0603",  # Global statement
+]
+
+lint.unfixable = ["RUF003","RUF001","RUF010", "G004","TRY003","EM101","E712","ERA001", "RET504"]
+
+lint.per-file-ignores."tests/**/*.py" = [
+    "S101",     # assert allowed in tests
+    "PLR2004",  # magic numbers allowed in tests
+    "PERF401",  # performance optimizations not critical in tests
+]
+
+line-length = 130
+
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "venv",
+    ".idea",
+    "__pycahe__",
+    "tests",
+    "test.py",
+]
+
+# Assume Python 3.13.
+target-version = "py313"
+# fixable = ["Q"]
+
+
+[tool.ruff.lint.mccabe]
+# Flag errors (`C901`) whenever the complexity level exceeds 5.
+max-complexity = 50
+
+[tool.ruff.lint.pylint]
+max-branches = 50
+max-statements = 150
+max-args = 10
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+docstring-code-format = true
+
+# Use single quotes for non-triple-quoted strings.
+quote-style = "double"
+
+# Like Black, indent with spaces, rather than tabs.
+indent-style = "space"
+
+# Like Black, respect magic trailing commas.
+skip-magic-trailing-comma = false
+
+# Like Black, automatically detect the appropriate line ending.
+line-ending = "auto"
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --cov=app --cov-report=term-missing"
+pythonpath = ["."]
+markers = [
+    "integration: marks tests as integration tests",
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["tests/*", "*/__pycache__/*"]
+
+[tool.ty]
+# ty type checker config (https://docs.astral.sh/ty/)
+environment = { root = ["."] }
+
+[tool.ty.rules]
+# Downgrade common issues in dynamic/legacy code to warnings
+invalid-parameter-default = "warn"   # str = None patterns
+invalid-argument-type = "warn"       # dynamic **kwargs
+invalid-return-type = "warn"         # mixed return types
+invalid-assignment = "warn"          # dynamic dict access
+unresolved-attribute = "warn"        # missing stubs (fugashi, etc.)
+possibly-unresolved-reference = "warn"
+unknown-argument = "warn"
+deprecated = "warn"

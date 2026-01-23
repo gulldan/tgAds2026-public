@@ -1,0 +1,10 @@
+[test]
+preload = ["./src/test/setup.ts"]
+coverage = true
+coverageThreshold = 0
+coverageThresholdLines = 90
+coverageThresholdFunctions = 90
+coverageThresholdBranches = 0
+coverageThresholdStatements = 0
+coveragePerFile = true
+coverageReporter = ["text", "lcov"]

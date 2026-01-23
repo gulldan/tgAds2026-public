@@ -1,0 +1,69 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+skills
+
+node_modules
+dist
+dist-ssr
+*.local
+research/data/*
+frontend/coverage/
+backend/coverage/
+# Editor directories and files
+.venv
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+.venv
+results
+*__pycache__*
+anki_cards*
+uploads
+output
+models/
+*logs*
+*test
+!frontend/test/
+!frontend/test/**
+frontend/node_modules/
+frontend/.next/
+frontend/coverage/
+frontend/tsconfig.tsbuildinfo
+frontend/src/shared/api/openapi/generated.ts
+*.log
+*_log.txt
+.uv-cache
+.ruff_cache
+.coverage
+*.pytest_cache
+.DS_Store
+backend/data/
+backend/.venv/
+backend/.uv-cache/
+# User data (video files, subtitles, synced subtitles)
+# Ignore user-specific anime/video data - these are example/user data
+data/komi_san/
+data/*/video/
+data/*/subs/
+data/*/synced_subs/
+# Ignore user project directories (s01, s02, etc.)
+data/*/s*/
+
+# Keep JLPT system data in git (jlpt_data_filtered, processed)
+# jlpt_stat_data contains raw source data - too large, not used directly
+data/jlpt_stat_data/
+.new_front_example/
+.logo

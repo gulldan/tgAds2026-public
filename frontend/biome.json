@@ -1,0 +1,73 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.3.11/schema.json",
+  "files": {
+    "includes": [
+      "**",
+      "!.next",
+      "!node_modules",
+      "!dist",
+      "!coverage",
+      "!playwright-report",
+      "!lib/api-client"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "security": {
+        "recommended": true
+      },
+      "suspicious": {
+        "noUnknownAtRules": {
+          "level": "off",
+          "options": {
+            "ignore": ["tailwind"]
+          }
+        },
+        "noArrayIndexKey": "off",
+        "noExplicitAny": "error"
+      },
+      "complexity": {
+        "recommended": true,
+        "useLiteralKeys": "off"
+      },
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error",
+        "noUnusedFunctionParameters": "off",
+        "useExhaustiveDependencies": "off"
+      },
+      "style": {
+        "useConst": "error"
+      },
+      "performance": {
+        "recommended": true,
+        "noImgElement": "off"
+      },
+      "a11y": {
+        "useMediaCaption": "off",
+        "noStaticElementInteractions": "off",
+        "useKeyWithClickEvents": "off",
+        "noLabelWithoutControl": "off",
+        "useButtonType": "warn",
+        "noNoninteractiveTabindex": "off"
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "semicolons": "asNeeded"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
+}
